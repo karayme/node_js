@@ -1,7 +1,9 @@
-import express, { json } from 'express';
+import express from 'express';
 import chalk from 'chalk';
 
 const app = express();
+
+app.use(express.json()); //inbuilt method that helps express to use date that recieved from the front end
 
 //endpoint
 //health
@@ -10,35 +12,14 @@ app.get("/health",(req, res) => {
     // res.send(`<h1> everything is ok</h1>`)
 });
 
-app.use(express.json()); //inbuilt method that helps express to use date that recieved from the front end
 
-//mock products database
-const products =[
+
+/*  const products =[
     {id: 1, productName: "A", price: 300, category: 'food'},
     {id: 2, productName: "B", price: 350, category: 'fashion'},
     {id: 3, productName: "C", price: 700, category: 'home'},
     {id: 4, productName: "D", price: 780, category: 'food'}
-]
-
-//return all products
-app.get ("/all_products", (req, res) =>{
-    res.json(products)
-})
-
-//get a product with id 
-app.get ("/products/:id",(req, res) =>{
-    const id =  req.params.id;
-    //console.log(id);
-
-    const product = products.find((p) => p.id === Number(id));
-    //console.log(product);
-    if(!product){
-        return res.status(404).json({error: "product not found"})
-        }
-         res.json(product)
-    }
-
- ) 
+] 
 
 
 //geting products by productName
@@ -105,8 +86,7 @@ app.get("/productsFilterPrice", (req, res) =>{
 })
 
 //creating a post endpoint
-//adding a new product
-                                                                                                                                                                                            
+//adding a new product                                                                                                                                                                                        
  app.post("/add_product", (req, res) =>{
     const {productName, price, category} = req.body;
 
@@ -128,7 +108,7 @@ app.get("/productsFilterPrice", (req, res) =>{
     res.status(201).json(products)
 
     console.log(products)
-}) 
+})  
   
 
 app.post("/addProduct", (req, res) =>{
@@ -149,7 +129,7 @@ app.post("/addProduct", (req, res) =>{
 
     res.status(201).json(products)
 
-}) 
+})  
 
 
 //updating a product in the database
@@ -165,7 +145,7 @@ app.put("/products/:id", (req, res) =>{
 
     res.json(products);
    // console.log(products);
-}) 
+})  
  
 // updating all fields one by one using there id
 //updating productName 
@@ -202,17 +182,26 @@ app.patch("/products/:id", (req, res) => {
     res.json(products)
 })
 
-
-
-
-
-
-
-
-
-
-
-
+//deleting a product
+app.delete("/deleteProduct/:id", (req, res) =>{
+    {
+        const { id } = req.params;
+        const productIndex = products.findIndex((p) => p.id === Number(id))
+        if(!productIndex){
+            return res.status(404).json({message: "product not found"})
+        }
+    
+    
+        const deleteProduct = products.splice(productIndex, 1)
+    
+         res.json({
+            message: "product deleted successfully",
+            product: deleteProduct[0]
+        })
+    
+    } 
+}) 
+ */
 
 app.listen(3001, () => {
     console.log(chalk.green(`server running on http://localhost:3001`))
