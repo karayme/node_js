@@ -10,7 +10,7 @@ const route = express.Router();
  route.get("/:id", getOneProduct)
  route.get("/", filterProductsByCategory)
  route.post("/addProduct", add_product)
- route.put("/updateProduct", updateProduct)
+ route.put("/updateProduct/:id", updateProduct)
  route.delete("/deleteProduct", deleteProduct)
 
  export default route; 
