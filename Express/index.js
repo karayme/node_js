@@ -1,9 +1,12 @@
 import express from 'express';
 import chalk from 'chalk';
+import productRoutes from "./Routes/product.routes.js" //importing products routes from products.routes.js 
 
 const app = express();
 
 app.use(express.json()); //inbuilt method that helps express to use date that recieved from the front end
+
+app.use("/products", productRoutes) //using the product routes for product.routes.js
 
 //endpoint
 //health
