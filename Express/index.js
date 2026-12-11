@@ -2,6 +2,9 @@ import express from 'express';
 import chalk from 'chalk';
 import productRoutes from "./Routes/product.routes.js" //importing products routes from products.routes.js 
 
+import database from "./Db/database.js"
+
+//console.log(database.users)
 const app = express();
 
 app.use(express.json()); //inbuilt method that helps express to use date that recieved from the front end
@@ -13,6 +16,10 @@ app.use("/products", productRoutes) //using the product routes for product.route
 app.get("/health",(req, res) => {
     res.json({status: "ok"})
     // res.send(`<h1> everything is ok</h1>`)
+});
+
+app.listen(3001, () => {
+    console.log(chalk.green(`server running on http://localhost:3001`))
 });
 
 
@@ -206,6 +213,3 @@ app.delete("/deleteProduct/:id", (req, res) =>{
 }) 
  */
 
-app.listen(3001, () => {
-    console.log(chalk.green(`server running on http://localhost:3001`))
-});

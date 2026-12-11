@@ -1,12 +1,12 @@
 import { json } from "express";
+import database from "../Db/database.js";
+
+//console.log(database.products)
 
 //mock products database
-const products =[
-    {id: 1, productName: "A", price: 300, category: 'food'},
-    {id: 2, productName: "B", price: 350, category: 'fashion'},
-    {id: 3, productName: "C", price: 700, category: 'home'},
-    {id: 4, productName: "D", price: 780, category: 'food'}
-]
+const products = database.products
+
+console.log(products)
 
 //return all products
 export const getAllProducts = (req, res) =>{
