@@ -6,7 +6,7 @@ import database from "../Db/database.js";
 //mock products database
 const products = database.products
 
-console.log(products)
+//console.log(products)
 
 //return all products
 export const getAllProducts = (req, res) =>{
