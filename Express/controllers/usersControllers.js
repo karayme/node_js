@@ -7,13 +7,23 @@ export const getAllUsers = (req, res) => {
     return res.json(users)
 }
 
-export const getUserByRole = (req, res) =>{
+//this return only one user ie the first user in the list => not recommended if their are many user
+/* export const getUserByRole = (req, res) =>{
     const { role } = req.params
     const user = users.find((u) => u.role === role)
     if(!user){
         return res.status(404).json({error: "invalid user role"})
     }
 
+    return res.json(user)
+} */
+
+
+//return all user if their are many
+export const getUserByRole = (req, res) =>{
+    const { role } = req.params
+    const user = users.filter((u) => u.role === role)
+    
     return res.json(user)
 }
 
