@@ -2,7 +2,7 @@ import express from 'express';
 import chalk from 'chalk';
 import productRoutes from "./Routes/product.routes.js" //importing products routes from products.routes.js 
 
-import database from "./Db/database.js"
+import database from "./Db/database.js" 
 
 //console.log(database.users)
 const app = express();

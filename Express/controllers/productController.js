@@ -84,7 +84,7 @@ export const deleteProduct = (req, res) => {
 
     return res.json({
         message: "product deleted successfully",
-        product: deleteProduct[0]
+        products: deleteProduct[0]
     })
 
 }
