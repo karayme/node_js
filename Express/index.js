@@ -2,7 +2,7 @@ import express from 'express';
 import chalk from 'chalk';
 import productRoutes from "./Routes/product.routes.js" //importing products routes from products.routes.js 
 import usersRoutes from "./Routes/users.routes.js" //importing user routes
- 
+import categoriesRoutes from "./Routes/categories.routes.js" //importing categories routes
 
 //console.log(database.users)
 const app = express();
@@ -10,6 +10,7 @@ const app = express();
 app.use(express.json()); //inbuilt method that helps express to use date that recieved from the front end
 app.use("/products", productRoutes) //using the product routes for product.routes.js
 app.use("/users", usersRoutes) //using user routes
+app.use("/categories", categoriesRoutes) //using categories routes
 
 
 //endpoint
